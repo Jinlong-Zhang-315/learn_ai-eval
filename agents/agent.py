@@ -38,7 +38,9 @@ class ToolAgent:
         system_prompt=BASE_SYSTEM_PROMPT,
         max_steps=8,
         max_tool_calls=12,
-        temperature=0
+        temperature=0,
+        tools=None,
+        agent_name="order_agent"
     ):
 
         self.client = client
@@ -54,6 +56,10 @@ class ToolAgent:
 
         self.temperature = temperature
 
+        self.tools = TOOLS if tools is None else tools
+
+        self.agent_name = agent_name
+
     async def run(self, task, environment):
         """
         对外暴露的Agent运行接口。
@@ -63,11 +69,11 @@ class ToolAgent:
         """
 
         with operation(
-            "invoke_agent order_agent",
+            f"invoke_agent {self.agent_name}",
             attributes={
                 "gen_ai.operation.name": "invoke_agent",
 
-                "gen_ai.agent.name": "order_agent",
+                "gen_ai.agent.name": self.agent_name,
 
                 "gen_ai.request.model": self.model,
 
@@ -283,7 +289,7 @@ class ToolAgent:
                         json={
                             "model": self.model,
                             "messages": messages,
-                            "tools": TOOLS,
+                            "tools": self.tools,
                             "tool_choice": "auto",
                             "temperature": self.temperature,
                             "max_tokens": 1024,
