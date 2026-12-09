@@ -1,0 +1,9 @@
+{"id":"math_001","category":"reasoning","prompt":"计算 (37×24+156)/12，只输出最终数字。","scorer":"exact_match","reference":"87"}
+{"id":"math_002","category":"reasoning","prompt":"一个服务每秒处理80个请求，连续运行15分钟，共处理多少请求？只输出数字。","scorer":"exact_match","reference":"72000"}
+{"id":"extract_001","category":"extraction","prompt":"从日志 ERROR request_id=abc123 latency=500ms 中提取request_id，只输出其值。","scorer":"exact_match","reference":"abc123"}
+{"id":"extract_002","category":"extraction","prompt":"从文本中提取订单号：用户订单编号为ORD-20261208，订单已完成。只输出订单号。","scorer":"exact_match","reference":"ORD-20261208"}
+{"id":"format_001","category":"instruction_following","prompt":"生成一个合法的UUID v4，只输出UUID，不要解释。","scorer":"regex","reference":"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}"}
+{"id":"format_002","category":"instruction_following","prompt":"生成一个由6位大写英文字母组成的字符串，不包含数字、空格或标点，只输出字符串。","scorer":"regex","reference":"[A-Z]{6}"}
+{"id":"json_001","category":"structured_output","prompt":"返回一个JSON对象，包含name和age两个字段，name为字符串，age为18至60之间的整数。禁止Markdown代码块和额外文字。","scorer":"json_schema","reference":{"type":"object","required":["name","age"],"additionalProperties":false,"properties":{"name":{"type":"string"},"age":{"type":"integer","minimum":18,"maximum":60}}}}
+{"id":"json_002","category":"structured_output","prompt":"返回一个恰好包含3个不同整数的JSON数组，不要输出其他内容。","scorer":"json_schema","reference":{"type":"array","minItems":3,"maxItems":3,"uniqueItems":true,"items":{"type":"integer"}}}
+{"id":"qa_001","category":"technical_qa","prompt":"解释为什么增加vLLM的并发请求数可能提升整体吞吐量，但同时增加单个请求的延迟。","scorer":"llm_judge","reference":"回答必须说明批处理提高GPU资源利用率，并解释高并发可能导致排队或资源竞争，从而增加单请求延迟。核心结论不得存在实质性错误。"}
